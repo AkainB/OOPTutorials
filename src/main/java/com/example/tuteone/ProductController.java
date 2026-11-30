@@ -23,8 +23,13 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productservice.addProduct(product);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries(){
+        return productservice.getAllSummaries();
     }
 
     @DeleteMapping("/products/{id}")

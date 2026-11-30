@@ -1,8 +1,9 @@
 package com.example.tuteone;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable{
     private String downloadUrl;
     private double fileSizeMb;
+    private double discountedPrice;
 
     public DigitalProduct(){
     }
@@ -11,6 +12,7 @@ public class DigitalProduct extends Product {
         super(id,name,price);
         this.downloadUrl = downloadUrl;
         this.fileSizeMb = fileSizeMb;
+        this.discountedPrice = price;
     }
     public String getDownloadUrl(){
         return downloadUrl;
@@ -22,6 +24,20 @@ public class DigitalProduct extends Product {
 
     }
 
+    @Override
+    public String getSummary(){
+        return "Digital: " + getName() + " | Download: " + getDownloadUrl();
+    }
+
+    @Override
+    public void applyDiscount (double rate){
+        this.discountedPrice = getPrice() * (1 - rate);
+    }
+
+    @Override
+    public double getDiscountedPrice(){
+        return discountedPrice;
+    }
 
 
 }

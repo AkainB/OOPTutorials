@@ -30,4 +30,8 @@ public class Product {
     public Long getId() {return id;}
     public String getName() {return name;} // When commented out, Jackson sees no getter,skipping the field. Nothing is displayed
     public double getPrice() {return price;}
+
+    public String getSummary(){
+        return getName() + "- $" + getPrice();
+    }
 }
